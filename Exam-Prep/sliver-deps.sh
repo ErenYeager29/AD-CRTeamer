@@ -12,6 +12,22 @@
 #   all         - install + verify in one go (requires sudo)
 #
 # Exit codes are non-zero on any missing/failed REQUIRED dependency.
+#
+# Pro-Tip if you get a weird error:
+#If you get an error you don't understand during install or verify, it's usually because a previous run was interrupted (leaving a dpkg lock) or your Kali /etc/apt/sources.list is misconfigured.
+#
+#Quick fix for 90% of Kali install issues:
+#
+#bash
+#sudo dpkg --configure -a
+#sudo apt-get install -f
+#Then run sudo ./sliver-deps.sh install again.
+#
+#If you get an RPC error inside Sliver later:
+#Even if this script passes 100%, if you get an RPC error when generating a payload during the exam, the issue is almost always inside the Sliver server's log file. Keep this command handy:
+#
+#bash
+#tail -f ~/.sliver/logs/sliver.log
 # =====================================================================
 
 set -uo pipefail
